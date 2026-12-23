@@ -45,7 +45,29 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    ScrollableModifier(modifier)
+    ScrollModifiers(modifier)
+}
+
+@Composable
+fun ScrollModifiers(modifier: Modifier = Modifier) {
+    val image = ImageBitmap.imageResource(id = com.example.gesturedemo.R.drawable.vacation)
+
+    Box(
+        modifier = modifier
+            .size(150.dp)
+            .verticalScroll(rememberScrollState())
+            .horizontalScroll(rememberScrollState())
+    ) {
+        Canvas(
+            modifier = Modifier
+                .size(360.dp, 270.dp)
+        ) {
+            drawImage(
+                image = image,
+                topLeft = Offset(x = 0f, y = 0f)
+            )
+        }
+    }
 }
 
 @Composable
